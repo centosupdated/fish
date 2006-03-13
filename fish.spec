@@ -1,15 +1,15 @@
 Summary:                A friendly interactive shell
 Name:                   fish
 
-Version:                1.14.0
-Release:                2%{?dist}
+Version:                1.21.2
+Release:                1%{?dist}
 
 License:                GPL
 Group:                  System Environment/Shells
 URL:                    http://roo.no-ip.org/fish/
 
 Source0:                http://roo.no-ip.org/%{name}/files/%{version}/%{name}-%{version}.tar.bz2
-Patch0:                 fish-1.14.0-wutil.patch
+Patch0:                 fish-1.21.2-fallback.patch
 
 BuildRoot:              %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:          doxygen ncurses-devel
@@ -22,8 +22,7 @@ is simple but incompatible with other shell languages.
 
 %prep
 %setup -q
-%patch0 -p1 -b .wutil
-
+%patch0 -p1 -b .fallback
 
 %build
 
@@ -33,6 +32,8 @@ make %{?_smp_mflags}
 %install
 rm -rf $RPM_BUILD_ROOT
 make install DESTDIR="$RPM_BUILD_ROOT" 
+
+%find_lang %{name}.\*
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -48,31 +49,38 @@ if [ "$1" = 0 ]; then
 	mv %_sysconfdir/fish.tmp %_sysconfdir/shells
 fi
 
-%files
+%files -f %{name}.\*.lang
 %defattr(-,root,root,-)
 %doc %_datadir/doc/%{name}-%{version}
 %_mandir/man1/fish.1*
 %_mandir/man1/xsel.1x*
 %_mandir/man1/mimedb.1*
 %_mandir/man1/set_color.1*
-%_mandir/man1/tokenize.1*
 %_mandir/man1/count.1*
+%_mandir/man1/fishd.1.*
+%_mandir/man1/fish_pager.1.*
 %attr(0755,root,root) %_bindir/fish
 %attr(0755,root,root) %_bindir/fishd
 %attr(0755,root,root) %_bindir/fish_pager
 %attr(0755,root,root) %_bindir/xsel
 %attr(0755,root,root) %_bindir/set_color
-%attr(0755,root,root) %_bindir/tokenize
 %attr(0755,root,root) %_bindir/mimedb
 %attr(0755,root,root) %_bindir/count
+%dir %_datadir/fish/completions
+%config %_datadir/fish/completions/*.fish
+%dir %_datadir/fish/functions
+%config %_datadir/fish/functions/*.fish
+%_datadir/fish/fish
 %config %_sysconfdir/fish
 %config %_sysconfdir/fish_inputrc
 %dir %_sysconfdir/fish.d
 %config %_sysconfdir/fish.d/fish_*.fish
-%dir %_sysconfdir/fish.d/completions
-%config %_sysconfdir/fish.d/completions/*.fish
 
 %changelog
+* Mon Mar 13 2006 Oliver Falk <oliver@linux-kernel.at>		- 1.21.2-1
+- Update
+- Applied patch provided by Michael Schwendt
+
 * Fri Mar 10 2006 Oliver Falk <oliver@linux-kernel.at>		- 1.14.0-2
 - Fix buildreqs
 - Fix wutil.h

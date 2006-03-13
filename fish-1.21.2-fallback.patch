@@ -1,0 +1,133 @@
+diff -Nur fish-1.21.2-orig/fallback.h fish-1.21.2/fallback.h
+--- fish-1.21.2-orig/fallback.h	2006-03-09 13:01:19.000000000 +0100
++++ fish-1.21.2/fallback.h	2006-03-10 17:03:15.000000000 +0100
+@@ -31,7 +31,7 @@
+    strings and decimal numbers, position (%n), field width and
+    precision.
+ */
+-int fwprintf( FILE *f, const wchar_t *format, ... );
++
+ 
+ 
+ /**
+@@ -41,7 +41,7 @@
+    strings and decimal numbers, position (%n), field width and
+    precision.
+ */
+-int swprintf( wchar_t *str, size_t l, const wchar_t *format, ... );
++
+ 
+ /**
+    Print formated string. Some operating systems (Like NetBSD) do not
+@@ -50,7 +50,7 @@
+    strings and decimal numbers, position (%n), field width and
+    precision.
+ */
+-int wprintf( const wchar_t *format, ... );
++
+ 
+ /**
+    Print formated string. Some operating systems (Like NetBSD) do not
+@@ -59,7 +59,7 @@
+    strings and decimal numbers, position (%n), field width and
+    precision.
+ */
+-int vwprintf( const wchar_t *filter, va_list va );
++
+ 
+ /**
+    Print formated string. Some operating systems (Like NetBSD) do not
+@@ -68,7 +68,7 @@
+    strings and decimal numbers, position (%n), field width and
+    precision.
+ */
+-int vfwprintf( FILE *f, const wchar_t *filter, va_list va );
++
+ 
+ /**
+    Print formated string. Some operating systems (Like NetBSD) do not
+@@ -77,31 +77,31 @@
+    strings and decimal numbers, position (%n), field width and
+    precision.
+ */
+-int vswprintf( wchar_t *out, size_t n, const wchar_t *filter, va_list va );
++
+ 
+ /**
+    Fallback implementation of fgetwc
+ */
+-wint_t fgetwc(FILE *stream);
++
+ 
+ /**
+    Fallback implementation of getwc
+ */
+-wint_t getwc(FILE *stream);
++
+ 
+ /**
+    Fallback implementation of fputwc
+ */
+-wint_t fputwc(wchar_t wc, FILE *stream);
++
+ /**
+    Fallback implementation of putwc
+ */
+-wint_t putwc(wchar_t wc, FILE *stream);
++
+ 
+ /**
+    Fallback implementation of wcstok. Uses code borrowed from glibc.
+ */
+-wchar_t *wcstok(wchar_t *wcs, const wchar_t *delim, wchar_t **ptr);
++
+ 
+ 
+ /**
+@@ -115,15 +115,15 @@
+    real wcwidth. Therefore, the fallback wcwidth assumes any printing
+    character takes up one column and anything else uses 0 columns.
+ */
+-int wcwidth( wchar_t c );
++
+ 
+ /**
+    Create a duplicate string. Wide string version of strdup. Will
+    automatically exit if out of memory.
+ */
+-wchar_t *wcsdup(const wchar_t *in);
+ 
+-size_t wcslen(const wchar_t *in);
++
++
+ 
+ /**
+    Case insensitive string compare function. Wide string version of
+@@ -136,7 +136,7 @@
+    fish and guaranteed to be a sane, english word. Using wcscasecmp on
+    a user-supplied string should be considered a bug.
+ */
+-int wcscasecmp( const wchar_t *a, const wchar_t *b );
++
+ 
+ /**
+    Case insensitive string compare function. Wide string version of
+@@ -149,7 +149,7 @@
+    fish and guaranteed to be a sane, english word. Using wcsncasecmp on
+    a user-supplied string should be considered a bug.
+ */
+-int wcsncasecmp( const wchar_t *a, const wchar_t *b, int count );
++
+ 
+ /**
+    Returns a newly allocated wide character string wich is a copy of
+@@ -173,9 +173,6 @@
+    to represent numbers higher than 9. Higher bases than 36 are not
+    supported.
+ */
+-long wcstol(const wchar_t *nptr,
+-			wchar_t **endptr,
+-			int base);
+ 
+ 
+ 
