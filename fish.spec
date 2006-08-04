@@ -32,10 +32,12 @@ BuildRequires:          xorg-x11-devel
 %endif
 
 %if 0%{?fedora}
+%if "%fedora" < "3"
 
 # Ancient Fedora version, has XFree86
 BuildRequires:          XFree86-devel
 
+%endif
 %else
 
 # This is not a Fedora system, try guessing BuildRequires by 
