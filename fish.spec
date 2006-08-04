@@ -2,7 +2,7 @@ Summary:                A friendly interactive shell
 Name:                   fish
 
 Version:                1.21.10
-Release:                2%{?dist}
+Release:                3%{?dist}
 
 License:                GPL
 Group:                  System Environment/Shells
@@ -155,6 +155,11 @@ fi
 
 
 %changelog
+* Fri Aug 4 2006 Axel Liljencrantz<axel@liljencrantz.se> 1.21.10-4
+- Add better translation finding code from fedora spec to main spec. Thank you to Michael Schwendt.
+- Add missing dependency libXext-devel.
+- Remove one nesting level from dependency checking code.
+
 * Tue Aug 1 2006 Axel Liljencrantz<axel@liljencrantz.se> 1.21.10-1
 - Improved the dependency check for X headers. Thank you to Michael Schwendt for pointers on how to do this
 
