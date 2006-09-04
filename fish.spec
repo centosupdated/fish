@@ -1,7 +1,7 @@
 Summary:                A friendly interactive shell
 Name:                   fish
 
-Version:                1.21.11
+Version:                1.21.12
 Release:                0%{?dist}
 
 License:                GPL
