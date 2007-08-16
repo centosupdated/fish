@@ -2,13 +2,14 @@ Summary:                A friendly interactive shell
 Name:                   fish
 
 Version:                1.22.3
-Release:                2%{?dist}
+Release:                3%{?dist}
 
 License:                GPL
 Group:                  System Environment/Shells
 URL:                    http://roo.no-ip.org/fish/
 
 Source0:                http://roo.no-ip.org/%{name}/files/%{version}/%{name}-%{version}.tar.bz2
+Patch0:			fish-1.22.3-openfix.patch
 
 BuildRoot:              %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:          ncurses-devel gettext groff doxygen
@@ -60,6 +61,7 @@ is simple but incompatible with other shell languages.
 
 %prep
 %setup -q
+%patch0 -p1 -b .openfix
 
 
 
@@ -149,6 +151,10 @@ fi
 
 
 %changelog
+* Thu Aug 16 2007 Oliver Falk <oliver@linux-kernel.at>	- 1.22.3-3
+- Workaround glibc's open check
+- Problem reported upstream; Should be fixed there
+
 * Tue Aug 07 2007 Oliver Falk <oliver@linux-kernel.at>	- 1.22.3-2
 - Fix BR autoconf
 
