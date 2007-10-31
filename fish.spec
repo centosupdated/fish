@@ -2,7 +2,7 @@ Summary:                A friendly interactive shell
 Name:                   fish
 
 Version:                1.22.3
-Release:                4%{?dist}
+Release:                5%{?dist}
 
 License:                GPL
 Group:                  System Environment/Shells
@@ -151,6 +151,10 @@ fi
 
 
 %changelog
+* Wed Oct 31 2007 Oliver Falk <oliver@linux-kernel.at>	- 1.22.3-5
+- Fix glibc's open check, by providing mode, instead of working
+  around...
+
 * Wed Oct 31 2007 Oliver Falk <oliver@linux-kernel.at>	- 1.22.3-4
 - Update URL; Fixes bz#359451
 
