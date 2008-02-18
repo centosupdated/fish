@@ -2,7 +2,7 @@ Summary:                A friendly interactive shell
 Name:                   fish
 
 Version:                1.23.0
-Release:                1%{?dist}
+Release:                2%{?dist}
 
 License:                GPL
 Group:                  System Environment/Shells
@@ -174,6 +174,9 @@ fi
 
 
 %changelog
+* Mon Feb 18 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 1.23.0-2
+- Autorebuild for GCC 4.3
+
 * Mon Jan 14 2008 Oliver Falk <oliver@linux-kernel.at>	- 1.23.0-1
 - Update to fix #208780
 - Remove openfix patch, included upstream now
