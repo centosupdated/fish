@@ -2,9 +2,9 @@ Summary:                A friendly interactive shell
 Name:                   fish
 
 Version:                1.23.0
-Release:                2%{?dist}
+Release:                3%{?dist}
 
-License:                GPL
+License:                GPLv2
 Group:                  System Environment/Shells
 URL:                    http://fishshell.org/
 
@@ -174,6 +174,9 @@ fi
 
 
 %changelog
+* Wed May 21 2008 Tom "spot" Callaway <tcallawa@redhat.com> - 1.23.0-3
+- fix license tag
+
 * Mon Feb 18 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 1.23.0-2
 - Autorebuild for GCC 4.3
 
