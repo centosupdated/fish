@@ -9,7 +9,6 @@ Source0:                http://fishshell.org/files/%{version}/fish-%{version}.ta
 # Emailed to upstream
 Patch0:                 fish-1.23.0-ARG_MAX.patch
 BuildRoot:              %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-Suggests:               xsel
 BuildRequires:          ncurses-devel gettext groff doxygen
 BuildRequires:          autoconf
 
@@ -99,9 +98,8 @@ fi
 
 %changelog
 * Fri Jul 03 2009 Lorenzo Villani <lvillani@binaryhelix.net> - 1.23.1-3
-- Pass --without-xsel to configure
+- Pass --without-xsel to configure, if you want xsel install its package instead
 - Fix file list
-- Suggest xsel but don't Require it
 - Drop unneeded BuildRequires
 
 * Fri Jul 03 2009 Lorenzo Villani <lvillani@binaryhelix.net> - 1.23.1-2
