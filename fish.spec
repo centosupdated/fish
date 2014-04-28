@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.1.0
-Release:                6%{?dist}
+Release:                7%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -10,6 +10,8 @@ Source0:                http://fishshell.com/files/%{version}/fish-%{version}.ta
 Patch0:                 fish-remove-usr-local.patch
 Patch1:                 fish-add-link-cxxflags.patch
 Patch2:                 fish-use-usrbinpython.patch
+Patch3:                 fish-upstream-CVE-2014-2905.patch
+Patch4:                 fish-upstream-CVE-2014-2906.patch
 
 BuildRequires:          ncurses-devel gettext groff doxygen
 
@@ -25,6 +27,8 @@ nothing to learn or configure.
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
@@ -77,6 +81,10 @@ fi
 
 
 %changelog
+* Mon Apr 28 2014 Andy Lutomirski <luto@mit.edu> - 2.1.0-7
+- Fix CVE-2014-2905
+- Fix CVE-2014-2906
+
 * Fri Dec 20 2013 Andy Lutomirski <luto@mit.edu> - 2.1.0-6
 - Switch back to Python 2
 
