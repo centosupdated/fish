@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.1.0
-Release:                10%{?dist}
+Release:                11%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -11,8 +11,13 @@ Patch0:                 fish-remove-usr-local.patch
 Patch1:                 fish-add-link-cxxflags.patch
 Patch2:                 fish-use-usrbinpython.patch
 Patch3:                 fish-upstream-CVE-2014-2914.patch
-Patch4:                 fish-upstream-CVE-2014-2905.patch
-Patch5:                 fish-upstream-CVE-2014-2906.patch
+Patch4:                 fish-upstream-CVE-2014-2914-part2.patch
+Patch5:                 fish-upstream-CVE-2014-2905.patch
+Patch6:                 fish-upstream-CVE-2014-2905-part2.patch
+Patch7:                 fish-upstream-CVE-2014-2906.patch
+Patch8:                 fish-webconfig-CVE-2014-2914-followup-1.patch
+Patch9:                 fish-webconfig-CVE-2014-2914-followup-2.patch
+Patch10:                fish-webconfig-CVE-2014-2914-followup-3.patch
 
 BuildRequires:          ncurses-devel gettext groff doxygen
 
@@ -86,6 +91,9 @@ fi
 
 
 %changelog
+* Tue Aug 12 2014 Andy Lutomirski <luto@mit.edu> - 2.1.0-11
+- Improve fixes for CVE-2014-2905 and CVE-2014-2914
+
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.1.0-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
 
