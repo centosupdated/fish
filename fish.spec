@@ -18,6 +18,7 @@ Patch7:                 fish-upstream-CVE-2014-2906.patch
 Patch8:                 fish-webconfig-CVE-2014-2914-followup-1.patch
 Patch9:                 fish-webconfig-CVE-2014-2914-followup-2.patch
 Patch10:                fish-webconfig-CVE-2014-2914-followup-3.patch
+Patch11:                fish-webconfig-CVE-2014-2914-followup-4.patch
 
 BuildRequires:          ncurses-devel gettext groff doxygen
 
@@ -39,6 +40,12 @@ nothing to learn or configure.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
