@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.1.0
-Release:                11%{?dist}
+Release:                12%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -98,6 +98,9 @@ fi
 
 
 %changelog
+* Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.1.0-12
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
 * Tue Aug 12 2014 Andy Lutomirski <luto@mit.edu> - 2.1.0-11
 - Improve fixes for CVE-2014-2905 and CVE-2014-2914
 
