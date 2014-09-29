@@ -1,6 +1,6 @@
 Name:                   fish
-Version:                2.1.0
-Release:                12%{?dist}
+Version:                2.1.1
+Release:                1%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -10,20 +10,8 @@ Source0:                http://fishshell.com/files/%{version}/fish-%{version}.ta
 Patch0:                 fish-remove-usr-local.patch
 Patch1:                 fish-add-link-cxxflags.patch
 Patch2:                 fish-use-usrbinpython.patch
-Patch3:                 fish-upstream-CVE-2014-2914.patch
-Patch4:                 fish-upstream-CVE-2014-2914-part2.patch
-Patch5:                 fish-upstream-CVE-2014-2905.patch
-Patch6:                 fish-upstream-CVE-2014-2905-part2.patch
-Patch7:                 fish-upstream-CVE-2014-2906.patch
-Patch8:                 fish-webconfig-CVE-2014-2914-followup-1.patch
-Patch9:                 fish-webconfig-CVE-2014-2914-followup-2.patch
-Patch10:                fish-webconfig-CVE-2014-2914-followup-3.patch
-Patch11:                fish-webconfig-CVE-2014-2914-followup-4.patch
 
 BuildRequires:          ncurses-devel gettext groff doxygen
-
-# Temporary -- remove once CVE-2014-2905 is fixed in a release
-BuildRequires:          autoconf
 
 %description
 fish is a fully-equipped command line shell (like bash or zsh) that is
@@ -37,15 +25,6 @@ nothing to learn or configure.
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
@@ -98,6 +77,9 @@ fi
 
 
 %changelog
+* Mon Sep 29 2014 Andy Lutomirski <luto@mit.edu> - 2.1.1-1
+- Update to 2.1.1
+
 * Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.1.0-12
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
 
