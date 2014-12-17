@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.1.1
-Release:                2%{?dist}
+Release:                3%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -9,7 +9,20 @@ URL:                    http://fishshell.com/
 Source0:                http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
 Patch0:                 fish-remove-usr-local.patch
 Patch1:                 fish-add-link-cxxflags.patch
+
+# For Fedora 22 and newer, use Python 3.  To keep this spec file working
+# on all combinations (including fedpkg local), be completely explicit here.
+# Once Fedora 21 is retired, this can be removed.
+%if 0%{?fedora} >= 22
+Patch2:                 fish-use-usrbinpython3.patch
+BuildRequires:		python3-devel
+%global __python %{__python3}
+%else
 Patch2:                 fish-use-usrbinpython.patch
+BuildRequires:		python2-devel
+%global __python %{__python2}
+%endif
+
 Patch3:                 fish-grep-1.patch
 Patch4:                 fish-grep-2.patch
 
@@ -81,6 +94,9 @@ fi
 
 
 %changelog
+* Wed Dec 17 2014 Andy Lutomirski <luto@mit.edu> - 2.1.1-3
+- For Fedora 22+, use Python 3
+
 * Sun Dec 14 2014 Andy Lutomirski <luto@mit.edu> - 2.1.1-2
 - Backport grep.fish fixes (rhbz #1173924)
 
