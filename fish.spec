@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.1.1
-Release:                3%{?dist}
+Release:                4%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -94,6 +94,9 @@ fi
 
 
 %changelog
+* Sat May 02 2015 Kalev Lember <kalevlember@gmail.com> - 2.1.1-4
+- Rebuilt for GCC 5 C++11 ABI change
+
 * Wed Dec 17 2014 Andy Lutomirski <luto@mit.edu> - 2.1.1-3
 - For Fedora 22+, use Python 3
 
