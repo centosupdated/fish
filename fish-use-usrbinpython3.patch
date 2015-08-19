@@ -23,5 +23,5 @@ diff -up fish-2.1.0/share/tools/web_config/webconfig.py.orig fish-2.1.0/share/to
 -#!/usr/bin/env python
 +#!/usr/bin/python3
  
+ from __future__ import unicode_literals
  # Whether we're Python 2
- import sys, os

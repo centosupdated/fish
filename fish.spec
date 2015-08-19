@@ -1,30 +1,16 @@
 Name:                   fish
-Version:                2.1.1
-Release:                5%{?dist}
+Version:                2.2.0
+Release:                1%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
 License:                GPLv2
 URL:                    http://fishshell.com/
 Source0:                http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
-Patch0:                 fish-remove-usr-local.patch
-Patch1:                 fish-add-link-cxxflags.patch
 
-# For Fedora 22 and newer, use Python 3.  To keep this spec file working
-# on all combinations (including fedpkg local), be completely explicit here.
-# Once Fedora 21 is retired, this can be removed.
-%if 0%{?fedora} >= 22
-Patch2:                 fish-use-usrbinpython3.patch
+Patch0:                 fish-use-usrbinpython3.patch
 BuildRequires:		python3-devel
 %global __python %{__python3}
-%else
-Patch2:                 fish-use-usrbinpython.patch
-BuildRequires:		python2-devel
-%global __python %{__python2}
-%endif
-
-Patch3:                 fish-grep-1.patch
-Patch4:                 fish-grep-2.patch
 
 BuildRequires:          ncurses-devel gettext groff doxygen
 
@@ -38,10 +24,6 @@ nothing to learn or configure.
 %prep
 %setup -q
 %patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
@@ -62,9 +44,14 @@ gzip %{buildroot}%{_datadir}/fish/man/man1/*.1
 
 %find_lang %{name}
 
+# Fish has what appears to be a useless pkgconfig file
+rm %{buildroot}/usr/share/pkgconfig/fish.pc
+
 
 %check
-./fish_tests |grep -q 'Encountered 0 errors'
+# Broken in 2.2.0
+# https://github.com/fish-shell/fish-shell/issues/2322
+# ./fish_tests |grep -q 'Encountered 0 errors'
 
 
 %post
@@ -85,7 +72,6 @@ fi
 
 %files -f %{name}.lang
 %doc README.md
-%doc CHANGELOG
 %doc CONTRIBUTING.md
 %{_mandir}/man1/*.1*
 %{_bindir}/*
@@ -94,6 +80,13 @@ fi
 
 
 %changelog
+* Wed Aug 19 2015 Andy Lutomirski <luto@mit.edu> - 2.0.0-1
+- Bump to 2.2.0
+- Drop most Fedora patches
+- Disable tests (broken upstream)
+- Adapt to new tarball contents
+- Drop Python 2 support (we will only target F22 and newer)
+
 * Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.1.1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
 
