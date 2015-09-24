@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.2.0
-Release:                3%{?dist}
+Release:                4%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -9,6 +9,11 @@ URL:                    http://fishshell.com/
 Source0:                http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
 
 Patch0:                 fish-use-usrbinpython3.patch
+
+# Pull request #2393, hopefully fixing #2392 / rhbz #1263052
+Patch1:			pr-2393-1.patch
+Patch2:			pr-2393-2.patch
+
 BuildRequires:		python3-devel
 %global __python %{__python3}
 
@@ -24,6 +29,8 @@ nothing to learn or configure.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p2
+%patch2 -p2
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
@@ -87,6 +94,9 @@ fi
 
 
 %changelog
+* Thu Sep 24 2015 Andy Lutomirski <luto@mit.edu> - 2.2.0-4
+- Hopefully fix rhbz #1263052 / upstream #2393
+
 * Thu Aug 20 2015 Andy Lutomirski <luto@mit.edu> - 2.2.0-3
 - Re-enable tests
 
