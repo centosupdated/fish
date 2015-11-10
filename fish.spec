@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.2.0
-Release:                4%{?dist}
+Release:                5%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -94,6 +94,9 @@ fi
 
 
 %changelog
+* Tue Nov 10 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.2.0-5
+- Rebuilt for https://fedoraproject.org/wiki/Changes/python3.5
+
 * Thu Sep 24 2015 Andy Lutomirski <luto@mit.edu> - 2.2.0-4
 - Hopefully fix rhbz #1263052 / upstream #2393
 
