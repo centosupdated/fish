@@ -13,6 +13,7 @@ Patch0:                 fish-use-usrbinpython3.patch
 # Pull request #2393, hopefully fixing #2392 / rhbz #1263052
 Patch1:                 pr-2393-1.patch
 Patch2:                 pr-2393-2.patch
+Patch3:                 0001-Do-not-use-pkgdocdir-it-is-not-defined.patch
 
 %if 0%{?rhel}
 BuildRequires:          python34-devel
