@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.2.0
-Release:                6%{?dist}
+Release:                7%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -8,7 +8,11 @@ License:                GPLv2
 URL:                    http://fishshell.com/
 Source0:                http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
 
+%if 0%{?rhel}
+Patch0:                 fish-use-usrbinpython34.patch
+%else
 Patch0:                 fish-use-usrbinpython3.patch
+%endif
 
 # Pull request #2393, hopefully fixing #2392 / rhbz #1263052
 Patch1:                 pr-2393-1.patch
@@ -16,10 +20,11 @@ Patch2:                 pr-2393-2.patch
 
 %if 0%{?rhel}
 BuildRequires:          python34-devel
+%global __python %{__python34}
 %else
 BuildRequires:          python3-devel
-%endif
 %global __python %{__python3}
+%endif
 
 BuildRequires:          ncurses-devel gettext groff doxygen
 
@@ -112,6 +117,7 @@ fi
 %changelog
 * Sat Jan 02 2016 Oliver Haessler <oliver@redhat.com> - 2.2.0-7
 - included patch directly into the spec file
+- added new patch for using python3.4 on EPEL 7
 
 * Mon Dec 21 2015 Oliver Haessler <oliver@redhat.com> - 2.2.0-6
 - added new patch for EL7 build
