@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.2.0
-Release:                8%{?dist}
+Release:                9%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -108,6 +108,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-9
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
+
 * Mon Jan 04 2016 Andy Lutomirski <luto@mit.edu> - 2.2.0-8
 - Tidy up EL compat
 
