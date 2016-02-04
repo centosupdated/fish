@@ -59,7 +59,7 @@ rm create_wajig_completions.py
 
 %build
 %configure --docdir=%{_pkgdocdir}
-make all fish_tests
+make %{?_smp_mflags} all fish_tests
 
 
 %install
