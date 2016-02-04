@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.2.0
-Release:                9%{?dist}
+Release:                10%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -20,6 +20,9 @@ Patch0:                 fish-use-usrbinpython3.patch
 # Pull request #2393, hopefully fixing #2392 / rhbz #1263052
 Patch1:                 pr-2393-1.patch
 Patch2:                 pr-2393-2.patch
+
+# Fix C++11 build
+Patch3:                 fish_tests_c++11.patch
 
 %if 0%{?rhel}
 BuildRequires:          python34-devel
@@ -47,6 +50,7 @@ nothing to learn or configure.
 %patch0 -p1
 %patch1 -p2
 %patch2 -p2
+%patch3 -p2
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
@@ -55,7 +59,7 @@ rm create_wajig_completions.py
 
 %build
 %configure --docdir=%{_pkgdocdir}
-make %{?_smp_mflags} all fish_tests
+make all fish_tests
 
 
 %install
@@ -108,6 +112,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Thu Feb 04 2016 luto@kernel.org - 2.2.0-10
+- Fix build on GCC 6
+
 * Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
