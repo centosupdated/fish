@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.2.0
-Release:                10%{?dist}
+Release:                11%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -23,6 +23,9 @@ Patch2:                 pr-2393-2.patch
 
 # Fix C++11 build
 Patch3:                 fish_tests_c++11.patch
+
+# Add in config directories
+Patch4:                 0001-Add-functions-and-configuration-snippets-hierarchy.patch
 
 %if 0%{?rhel}
 BuildRequires:          python34-devel
@@ -51,6 +54,7 @@ nothing to learn or configure.
 %patch1 -p2
 %patch2 -p2
 %patch3 -p2
+%patch4 -p1
 
 # This is unused.  If we fiddle with Python versions, its presence will
 # be confusing.
@@ -77,6 +81,11 @@ rm %{buildroot}/usr/share/pkgconfig/fish.pc
 # Install docs from tarball root
 cp README.md %{buildroot}%{_pkgdocdir}
 cp CONTRIBUTING.md %{buildroot}%{_pkgdocdir}
+
+# filesystem will own a couple of config directories so that other packages
+# can ship fish config snippets without requiring fish:
+rmdir %{buildroot}%{_datadir}/fish/vendor_completions.d
+rmdir %{buildroot}%{_datadir}/fish/vendor_conf.d
 
 %check
 
@@ -107,11 +116,14 @@ fi
 %files -f %{name}.lang
 %{_mandir}/man1/*.1*
 %{_bindir}/*
-%config(noreplace) %{_sysconfdir}/fish
+%config(noreplace) %{_sysconfdir}/fish/
 %{_datadir}/fish/
 %{_pkgdocdir}
 
 %changelog
+* Fri Feb 26 2016 luto@kernel.org - 2.2.0-11
+- Add function/snippet hierarchy (backported from upstream)
+
 * Thu Feb 04 2016 luto@kernel.org - 2.2.0-10
 - Fix build on GCC 6
 
