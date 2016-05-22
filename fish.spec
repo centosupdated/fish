@@ -1,12 +1,12 @@
 Name:                   fish
-Version:                2.2.0
-Release:                11%{?dist}
+Version:                2.3.0
+Release:                1%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
 License:                GPLv2
-URL:                    http://fishshell.com/
-Source0:                http://fishshell.com/files/%{version}/fish-%{version}.tar.gz
+URL:                    https://fishshell.com/
+Source0:                https://fishshell.com/files/%{version}/fish-%{version}.tar.gz
 
 # fish tests fail for ppc64le
 ExcludeArch:            ppc64le
@@ -16,16 +16,6 @@ Patch0:                 fish-use-usrbinpython34.patch
 %else
 Patch0:                 fish-use-usrbinpython3.patch
 %endif
-
-# Pull request #2393, hopefully fixing #2392 / rhbz #1263052
-Patch1:                 pr-2393-1.patch
-Patch2:                 pr-2393-2.patch
-
-# Fix C++11 build
-Patch3:                 fish_tests_c++11.patch
-
-# Add in config directories
-Patch4:                 0001-Add-functions-and-configuration-snippets-hierarchy.patch
 
 %if 0%{?rhel}
 BuildRequires:          python34-devel
@@ -51,14 +41,6 @@ nothing to learn or configure.
 %prep
 %setup -q
 %patch0 -p1
-%patch1 -p2
-%patch2 -p2
-%patch3 -p2
-%patch4 -p1
-
-# This is unused.  If we fiddle with Python versions, its presence will
-# be confusing.
-rm create_wajig_completions.py
 
 
 %build
@@ -121,6 +103,10 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Sun May 22 2016 luto@kernel.org - 2.3.0-1
+- Bump to 2.3.0
+- Drop most Fedora patches
+
 * Fri Feb 26 2016 luto@kernel.org - 2.2.0-11
 - Add function/snippet hierarchy (backported from upstream)
 
