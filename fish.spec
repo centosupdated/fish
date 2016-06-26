@@ -11,19 +11,8 @@ Source0:                https://fishshell.com/files/%{version}/fish-%{version}.t
 # fish tests fail for ppc64le
 ExcludeArch:            ppc64le
 
-%if 0%{?rhel}
-Patch0:                 fish-use-usrbinpython34.patch
-%else
-Patch0:                 fish-use-usrbinpython3.patch
-%endif
-
-%if 0%{?rhel}
-BuildRequires:          python34-devel
-%global __python %{__python34}
-%else
-BuildRequires:          python3-devel
-%global __python %{__python3}
-%endif
+BuildRequires:          python%{python3_pkgversion}-devel
+%global __python %{expand:%{__python%{python3_pkgversion}}}
 
 # fish's 'math' command requires bc
 Requires:		bc
@@ -43,8 +32,11 @@ nothing to learn or configure.
 
 %prep
 %setup -q
-%patch0 -p1
 
+# Change the bundled scripts to invoke the python binary directly.
+for i in share/tools/*.py share/tools/*/*.py; do
+    sed -i -e "1 s@^#!/usr/bin/env python\$@#!%{__python}@g" "$i"
+done
 
 %build
 %configure --docdir=%{_pkgdocdir}
@@ -108,6 +100,7 @@ fi
 %changelog
 * Sun Jun 26 2016 luto@kernel.org - 2.3.0-2
 - Require bc (rhbz 1349714)
+- Improve Fedora vs EPEL compatibility in the specfile
 
 * Sun May 22 2016 luto@kernel.org - 2.3.0-1
 - Bump to 2.3.0
