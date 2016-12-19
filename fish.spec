@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.3.1
-Release:                1%{?dist}
+Release:                2%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -98,6 +98,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Mon Dec 19 2016 Miro Hrončok <mhroncok@redhat.com> - 2.3.1-2
+- Rebuild for Python 3.6
+
 * Thu Jul 07 2016 Oliver Haessler <oliver@redhat.com> - 2.3.1-1
 - Bump to 2.3.1
 
