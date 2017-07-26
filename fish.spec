@@ -1,6 +1,6 @@
 Name:                   fish
 Version:                2.3.1
-Release:                4%{?dist}
+Release:                5%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -95,6 +95,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.1-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
+
 * Sun Mar 12 2017 Peter Robinson <pbrobinson@fedoraproject.org> 2.3.1-4
 - Drop ExcludeArch as ppc64le's tests now pass
 
