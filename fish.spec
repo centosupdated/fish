@@ -1,6 +1,6 @@
 Name:                   fish
-Version:                2.3.1
-Release:                6%{?dist}
+Version:                2.6.0
+Release:                1%{?dist}
 Summary:                A friendly interactive shell
 
 Group:                  System Environment/Shells
@@ -14,7 +14,13 @@ BuildRequires:          python%{python3_pkgversion}-devel
 # fish's 'math' command requires bc
 Requires:		bc
 
-BuildRequires:          ncurses-devel gettext groff doxygen
+# tab completion wants man-db
+Requires:		man-db man-pages
+
+# Other misc requirements
+Requires:		hostname
+
+BuildRequires:          ncurses-devel gettext groff doxygen pcre2-devel
 
 %description
 fish is a fully-equipped command line shell (like bash or zsh) that is
@@ -36,7 +42,7 @@ for i in share/tools/*.py share/tools/*/*.py; do
 done
 
 %build
-%configure --docdir=%{_pkgdocdir}
+%configure --docdir=%{_pkgdocdir} --without-included-pcre2
 make %{?_smp_mflags} all fish_tests
 
 
@@ -95,6 +101,11 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Wed Oct 04 2017 Andy Lutomirski <luto@kernel.org> - 2.6.0-1
+- Update to 2.6.0
+- Stop using bundled pcre2
+- Add some missing dependencies (rhbz #1478779)
+
 * Wed Aug 02 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
 
