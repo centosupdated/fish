@@ -59,7 +59,7 @@ for f in $(find share/tools -type f -name '*.py'); do
 done
 
 %build
-%configure --docdir=%{_pkgdocdir} --without-included-pcre2 --disable-silent-rules
+%configure --docdir=%{_pkgdocdir} --without-included-pcre2
 %make_build all fish_tests
 
 %install
