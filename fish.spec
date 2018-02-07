@@ -1,6 +1,6 @@
 Name:           fish
 Version:        2.7.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -110,6 +110,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.7.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
+
 * Sun Jan 14 2018 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 2.7.1-1
 - Update to 2.7.1
 
