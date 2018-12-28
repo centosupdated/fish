@@ -3,8 +3,8 @@
 %global _python_bytecompile_extra 1
 
 Name:           fish
-Version:        2.7.1
-Release:        4%{?dist}
+Version:        3.0.0
+Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -20,9 +20,15 @@ Summary:        Friendly interactive shell
 # LGPLv2+
 #   - src/wgetopt.c
 #   - src/wgetopt.h
-License:        GPLv2 and BSD and ISC and LGPLv2+
+# MIT
+#   - share/completions/grunt.fish
+#   - share/tools/web_config/js/angular-sanitize.js
+#   - share/tools/web_config/js/angular.js
+License:        GPLv2 and BSD and ISC and LGPLv2+ and MIT
 URL:            https://fishshell.com
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz
+# https://github.com/fish-shell/fish-shell/commit/742fde0dd68858ad603b449501f0c42cd7864fab
+Patch0001:      0001-Don-t-use-less-in-highlighting-test.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -30,21 +36,15 @@ BuildRequires:  gettext
 BuildRequires:  doxygen
 BuildRequires:  ncurses-devel
 BuildRequires:  pcre2-devel
-BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires:  python3-devel
 %global __python %{__python3}
 
 # fish's 'math' command requires bc
 Requires:       bc
 # tab completion wants man-db
-%if 0%{?rhel} && 0%{?rhel} <= 7
-Requires:       man-db
-Requires:       man-pages
-Requires:       groff-base
-%else
 Recommends:     man-db
 Recommends:     man-pages
 Recommends:     groff-base
-%endif
 # Other misc requirements
 Requires:       hostname
 
@@ -56,6 +56,7 @@ nothing to learn or configure.
 
 %prep
 %autosetup -p1
+rm -vrf pcre2-*
 
 # Change the bundled scripts to invoke the python binary directly.
 for f in $(find share/tools -type f -name '*.py'); do
@@ -68,10 +69,6 @@ done
 
 %install
 %make_install
-# Fish has magical manpages (visible from inside fish) that live in
-# /usr/share/fish/man/man1.  Compress them (rpm won't do it automatically).
-# https://github.com/rpm-software-management/rpm/pull/381
-gzip -9 -n %{buildroot}%{_datadir}/fish/man/man1/*.1
 
 # Install docs from tarball root
 cp -a README.md %{buildroot}%{_pkgdocdir}
@@ -114,6 +111,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Fri Dec 28 2018 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 3.0.0-1
+- Update to 3.0.0
+
 * Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.7.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
 
