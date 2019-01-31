@@ -4,7 +4,7 @@
 
 Name:           fish
 Version:        3.0.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -111,6 +111,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
+
 * Sat Jan 05 2019 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 3.0.0-4
 - Fix crash in 'string match' subcommand
 
