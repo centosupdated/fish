@@ -3,8 +3,8 @@
 %global _python_bytecompile_extra 1
 
 Name:           fish
-Version:        3.0.0
-Release:        5%{?dist}
+Version:        3.0.2
+Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -29,8 +29,6 @@ URL:            https://fishshell.com
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz
 # https://github.com/fish-shell/fish-shell/commit/742fde0dd68858ad603b449501f0c42cd7864fab
 Patch0001:      0001-Don-t-use-less-in-highlighting-test.patch
-# https://github.com/fish-shell/fish-shell/commit/9d4e460b298a39ee2be2443af97413e7063fa8d2
-Patch0002:      0001-string-Fix-crash-with-_GLIBCXX_ASSERTIONS.patch
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
@@ -111,6 +109,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Sun Feb 24 2019 luto@kernel.org - 3.0.2-1
+- Update to 3.0.2
+
 * Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
 
