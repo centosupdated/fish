@@ -3,8 +3,8 @@
 %global _python_bytecompile_extra 1
 
 Name:           fish
-Version:        3.0.2
-Release:        3%{?dist}
+Version:        3.1.0
+Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -27,8 +27,7 @@ Summary:        Friendly interactive shell
 License:        GPLv2 and BSD and ISC and LGPLv2+ and MIT
 URL:            https://fishshell.com
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz
-# https://github.com/fish-shell/fish-shell/commit/742fde0dd68858ad603b449501f0c42cd7864fab
-Patch0001:      0001-Don-t-use-less-in-highlighting-test.patch
+Patch0001:      0001-iothread-Add-missing-cstdint-include.patch
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
@@ -45,6 +44,8 @@ BuildRequires:  python3-devel
 Recommends:     man-db
 Recommends:     man-pages
 Recommends:     groff-base
+
+Provides:       bundled(js-angular) = 1.0.8
 
 %description
 fish is a fully-equipped command line shell (like bash or zsh) that is
@@ -109,6 +110,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Sat Feb 15 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 3.1.0-1
+- Update to 3.1.0
+
 * Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
