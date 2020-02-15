@@ -27,7 +27,13 @@ Summary:        Friendly interactive shell
 License:        GPLv2 and BSD and ISC and LGPLv2+ and MIT
 URL:            https://fishshell.com
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz
-Patch0001:      0001-iothread-Add-missing-cstdint-include.patch
+Source1:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source2:        gpgkey-003837986104878835FA516D7A67D962D88A709A.gpg
+# Backported from upstream
+Patch0001:      0001-parser-Stop-crashing-when-cwd-isn-t-readable.patch
+Patch0002:      0002-iothread-Include-cstdint.patch
+Patch0003:      0003-iothread-include-cstdint-correctly.patch
+Patch0004:      0004-Fix-build-on-32-bit-systems.patch
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
@@ -37,6 +43,7 @@ BuildRequires:  gettext
 BuildRequires:  doxygen
 BuildRequires:  ncurses-devel
 BuildRequires:  pcre2-devel
+BuildRequires:  gnupg2
 BuildRequires:  python3-devel
 %global __python %{__python3}
 
@@ -55,6 +62,7 @@ nothing to learn or configure.
 
 %prep
 %autosetup -p1
+%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 rm -vrf pcre2-*
 
 # Change the bundled scripts to invoke the python binary directly.
