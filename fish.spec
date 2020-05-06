@@ -3,7 +3,7 @@
 %global _python_bytecompile_extra 1
 
 Name:           fish
-Version:        3.1.0
+Version:        3.1.2
 Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
@@ -24,23 +24,19 @@ Summary:        Friendly interactive shell
 #   - share/completions/grunt.fish
 #   - share/tools/web_config/js/angular-sanitize.js
 #   - share/tools/web_config/js/angular.js
+#   - user_doc/html/_static/jquery.js
+#   - user_doc/html/_static/underscore.js
 License:        GPLv2 and BSD and ISC and LGPLv2+ and MIT
 URL:            https://fishshell.com
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz
 Source1:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        gpgkey-003837986104878835FA516D7A67D962D88A709A.gpg
-# Backported from upstream
-Patch0001:      0001-parser-Stop-crashing-when-cwd-isn-t-readable.patch
-Patch0002:      0002-iothread-Include-cstdint.patch
-Patch0003:      0003-iothread-include-cstdint-correctly.patch
-Patch0004:      0004-Fix-build-on-32-bit-systems.patch
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
-BuildRequires:  doxygen
 BuildRequires:  ncurses-devel
 BuildRequires:  pcre2-devel
 BuildRequires:  gnupg2
@@ -53,6 +49,8 @@ Recommends:     man-pages
 Recommends:     groff-base
 
 Provides:       bundled(js-angular) = 1.0.8
+Provides:       bundled(js-jquery) = 3.3.1
+Provides:       bundled(js-underscore) = 1.9.1
 
 %description
 fish is a fully-equipped command line shell (like bash or zsh) that is
@@ -61,8 +59,8 @@ highlighting, autosuggestions, and tab completions that just work, with
 nothing to learn or configure.
 
 %prep
-%autosetup -p1
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%autosetup -p1
 rm -vrf pcre2-*
 
 # Change the bundled scripts to invoke the python binary directly.
@@ -80,11 +78,6 @@ done
 # Install docs from tarball root
 cp -a README.md %{buildroot}%{_pkgdocdir}
 cp -a CONTRIBUTING.md %{buildroot}%{_pkgdocdir}
-
-# filesystem will own a couple of config directories so that other packages
-# can ship fish config snippets without requiring fish:
-rmdir %{buildroot}%{_datadir}/fish/vendor_completions.d
-rmdir %{buildroot}%{_datadir}/fish/vendor_conf.d
 
 %find_lang %{name}
 
@@ -118,6 +111,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Wed May 06 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 3.1.2-1
+- Update to 3.1.2
+
 * Sat Feb 15 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 3.1.0-1
 - Update to 3.1.0
 
