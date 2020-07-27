@@ -4,7 +4,7 @@
 
 Name:           fish
 Version:        3.1.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -111,6 +111,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.2-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
+
 * Wed May 06 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 3.1.2-1
 - Update to 3.1.2
 
