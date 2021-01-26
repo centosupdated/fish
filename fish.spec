@@ -1,6 +1,6 @@
 Name:           fish
 Version:        3.1.2
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -120,6 +120,9 @@ fi
 %{_pkgdocdir}
 
 %changelog
+* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.2-6
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
+
 * Tue Aug 25 2020 Oliver Falk <oliver@linux-kernel.at> - 3.1.2-5
 - Correct pkgconfig references to /usr/local (RHBZ#1869376)
 
