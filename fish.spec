@@ -1,6 +1,6 @@
 Name:           fish
-Version:        3.1.2
-Release:        6%{?dist}
+Version:        3.2.0
+Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -24,9 +24,18 @@ Summary:        Friendly interactive shell
 #   - user_doc/html/_static/underscore.js
 License:        GPLv2 and BSD and ISC and LGPLv2+ and MIT
 URL:            https://fishshell.com
-Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz
+Source1:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz.asc
 Source2:        gpgkey-003837986104878835FA516D7A67D962D88A709A.gpg
+
+# Remove below patch when rebasing to next minor release
+# https://src.fedoraproject.org/rpms/fish/pull-request/6#comment-69933
+# https://github.com/fish-shell/fish-shell/commit/29ebd4a5ff5c0a0eefe802a4bcaa8ef32cc5795a
+Patch101:       0001-tests-Don-t-break-when-a-file-unexpectedly-exists.patch
+
+# Remove below patch when rebasing to next minor release
+# https://github.com/fish-shell/fish-shell/commit/955c0003ca923dea76e9c953cda871d4209f028b
+Patch102:       0001-fd_monitor-Explicity-include-thread.patch
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
@@ -85,8 +94,8 @@ sed -i 's^/usr/local/^/usr/^g' %{_vpath_builddir}/*.pc
 %py_byte_compile %{python3} %{buildroot}%{_datadir}/%{name}/tools/
 
 # Install docs from tarball root
-cp -a README.md %{buildroot}%{_pkgdocdir}
-cp -a CONTRIBUTING.md %{buildroot}%{_pkgdocdir}
+cp -a README.rst %{buildroot}%{_pkgdocdir}
+cp -a CONTRIBUTING.rst %{buildroot}%{_pkgdocdir}
 
 %find_lang %{name}
 
@@ -118,8 +127,14 @@ fi
 %{_datadir}/fish/
 %{_datadir}/pkgconfig/fish.pc
 %{_pkgdocdir}
+%{_datadir}/applications/fish.desktop
+%{_datadir}/pixmaps/fish.png
 
 %changelog
+* Sat Mar 13 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.2.0-1
+- Update to 3.2.0
+  Resolves: #1933886
+
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.2-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
