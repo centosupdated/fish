@@ -1,5 +1,5 @@
 Name:           fish
-Version:        3.2.0
+Version:        3.2.1
 Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
@@ -27,15 +27,6 @@ URL:            https://fishshell.com
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz
 Source1:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz.asc
 Source2:        gpgkey-003837986104878835FA516D7A67D962D88A709A.gpg
-
-# Remove below patch when rebasing to next minor release
-# https://src.fedoraproject.org/rpms/fish/pull-request/6#comment-69933
-# https://github.com/fish-shell/fish-shell/commit/29ebd4a5ff5c0a0eefe802a4bcaa8ef32cc5795a
-Patch101:       0001-tests-Don-t-break-when-a-file-unexpectedly-exists.patch
-
-# Remove below patch when rebasing to next minor release
-# https://github.com/fish-shell/fish-shell/commit/955c0003ca923dea76e9c953cda871d4209f028b
-Patch102:       0001-fd_monitor-Explicity-include-thread.patch
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
@@ -133,6 +124,10 @@ fi
 %{_datadir}/pixmaps/fish.png
 
 %changelog
+* Thu Mar 18 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.2.1-1
+- Update to 3.2.1
+  Resolves: #1940398
+
 * Sat Mar 13 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.2.0-1
 - Update to 3.2.0
   Resolves: #1933886
