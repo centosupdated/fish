@@ -1,6 +1,6 @@
 Name:           fish
 Version:        3.2.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -124,6 +124,9 @@ fi
 %{_datadir}/pixmaps/fish.png
 
 %changelog
+* Tue Mar 30 2021 Jonathan Wakely <jwakely@redhat.com> - 3.2.1-2
+- Rebuilt for removed libstdc++ symbol (#1937698)
+
 * Thu Mar 18 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.2.1-1
 - Update to 3.2.1
   Resolves: #1940398
