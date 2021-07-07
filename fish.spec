@@ -1,5 +1,5 @@
 Name:           fish
-Version:        3.3.0
+Version:        3.3.1
 Release:        1%{?dist}
 Summary:        Friendly interactive shell
 
@@ -124,6 +124,10 @@ fi
 %{_datadir}/pixmaps/fish.png
 
 %changelog
+* Wed Jul 07 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.3.1-1
+- Update to 3.3.1
+  Resolves: #1979734
+
 * Thu Jul 01 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.3.0-1
 - Update to 3.3.0
   Resolves: #1947062
