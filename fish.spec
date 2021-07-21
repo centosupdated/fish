@@ -1,6 +1,6 @@
 Name:           fish
 Version:        3.3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Friendly interactive shell
 
 # GPLv2
@@ -124,6 +124,9 @@ fi
 %{_datadir}/pixmaps/fish.png
 
 %changelog
+* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.3.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
 * Wed Jul 07 2021 Siteshwar Vashisht <svashisht@redhat.com> - 3.3.1-1
 - Update to 3.3.1
   Resolves: #1979734
