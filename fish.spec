@@ -1,16 +1,24 @@
+%global version_base 3.3.1
+%global gitnum 803
+%global githash 76a336d647ea274ffe6ceaf48a696af855b524f5
+%global githashshort %{lua:print(string.sub(rpm.expand('%{githash}'), 1, 11))}
+
 Name:           fish
-Version:        3.3.1
+Version:        %{version_base}%{?gitnum:^%{gitnum}g%{githashshort}}
 Release:        %autorelease
 Summary:        Friendly interactive shell
-
 # GPLv2
 #   - src/fish.cpp
-#   and rest..
+#   and rest…
 # GPLv2+
 #   - src/builtin_printf.cpp
+#   - src/wgetopt.cpp
+#   - src/wgetopt.h
 # BSD
+#   - src/fallback.cpp
 #   - share/tools/create_manpage_completions.py
 # ISC
+#   - src/env.cpp
 #   - src/utf8.cpp
 #   - src/utf8.h
 # LGPLv2+
@@ -18,15 +26,18 @@ Summary:        Friendly interactive shell
 #   - src/wgetopt.h
 # MIT
 #   - share/completions/grunt.fish
+#   - share/tools/web_config/js/angular-route.js
 #   - share/tools/web_config/js/angular-sanitize.js
 #   - share/tools/web_config/js/angular.js
-#   - user_doc/html/_static/jquery.js
-#   - user_doc/html/_static/underscore.js
 License:        GPLv2 and BSD and ISC and LGPLv2+ and MIT
 URL:            https://fishshell.com
+%if %{undefined gitnum}
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz
 Source1:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz.asc
 Source2:        gpgkey-003837986104878835FA516D7A67D962D88A709A.gpg
+%else
+Source0:        https://github.com/fish-shell/fish-shell/archive/%{githash}/%{name}-%{githash}.tar.gz
+%endif
 
 BuildRequires:  cmake >= 3.2
 BuildRequires:  ninja-build
@@ -38,6 +49,7 @@ BuildRequires:  pcre2-devel
 BuildRequires:  gnupg2
 BuildRequires:  python3-devel
 %global __python %{__python3}
+BuildRequires:  /usr/bin/sphinx-build
 BuildRequires:  /usr/bin/desktop-file-validate
 
 # tab completion wants man-db
@@ -45,9 +57,7 @@ Recommends:     man-db
 Recommends:     man-pages
 Recommends:     groff-base
 
-Provides:       bundled(js-angular) = 1.0.8
-Provides:       bundled(js-jquery) = 3.3.1
-Provides:       bundled(js-underscore) = 1.9.1
+Provides:       bundled(js-angular) = 1.8.2
 
 %description
 fish is a fully-equipped command line shell (like bash or zsh) that is
@@ -56,9 +66,14 @@ highlighting, autosuggestions, and tab completions that just work, with
 nothing to learn or configure.
 
 %prep
+%if %{undefined gitnum}
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%autosetup -p1
-rm -vrf pcre2-*
+%endif
+%autosetup -p1 %{?gitnum:-n fish-shell-%{githash}}
+%if %{defined gitnum}
+echo "%{version_base}-%{gitnum}g%{githashshort}" > version
+%endif
+rm -vr pcre2*
 
 # Change the bundled scripts to invoke the python binary directly.
 for f in $(find share/tools -type f -name '*.py'); do
@@ -66,20 +81,21 @@ for f in $(find share/tools -type f -name '*.py'); do
 done
 
 %build
-%cmake . -B%{_vpath_builddir} -GNinja \
+%cmake -GNinja \
+    -DBUILD_DOCS=ON \
     -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
     -Dextra_completionsdir=%{_datadir}/%{name}/vendor_completions.d \
     -Dextra_functionsdir=%{_datadir}/%{name}/vendor_functions.d \
     -Dextra_confdir=%{_datadir}/%{name}/vendor_conf.d
 
-%ninja_build -C %{_vpath_builddir} all fish_tests
+%cmake_build -t all doc fish_tests
 
 # We still need to slightly manually adapt the pkgconfig file and remove
 # some /usr/local/ references (RHBZ#1869376)
 sed -i 's^/usr/local/^/usr/^g' %{_vpath_builddir}/*.pc
 
 %install
-%ninja_install -C %{_vpath_builddir}
+%cmake_install
 
 # No more automagic Python bytecompilation phase 3
 # * https://fedoraproject.org/wiki/Changes/No_more_automagic_Python_bytecompilation_phase_3
@@ -92,7 +108,8 @@ cp -a CONTRIBUTING.rst %{buildroot}%{_pkgdocdir}
 %find_lang %{name}
 
 %check
-%{_vpath_builddir}/fish_tests
+# Sadly, ctest is broken
+%ninja_build -C %{_vpath_builddir} test
 desktop-file-validate %{buildroot}%{_datadir}/applications/fish.desktop
 
 %post
