@@ -48,6 +48,9 @@ BuildRequires:  ncurses-devel
 BuildRequires:  pcre2-devel
 BuildRequires:  gnupg2
 BuildRequires:  python3-devel
+BuildRequires:  python3-pexpect
+BuildRequires:  procps-ng
+BuildRequires:  glibc-langpack-en
 %global __python %{__python3}
 BuildRequires:  /usr/bin/sphinx-build
 BuildRequires:  /usr/bin/desktop-file-validate
