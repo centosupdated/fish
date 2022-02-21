@@ -1,6 +1,6 @@
 %global version_base 3.3.1
-%global gitnum 1034
-%global githash 964b7a729a7ea50485b9ce56861f5e922ac26a2a
+%global gitnum 1075
+%global githash e0bc944d5c580fc39e9a3f159ef80caa3823dc16
 %global githashshort %{lua:print(string.sub(rpm.expand('%{githash}'), 1, 11))}
 
 Name:           fish
