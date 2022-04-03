@@ -1,4 +1,4 @@
-%global version_base 3.4.0
+%global version_base 3.4.1
 #global gitnum 1075
 #global githash e0bc944d5c580fc39e9a3f159ef80caa3823dc16
 #global githashshort %%{lua:print(string.sub(rpm.expand('%{githash}'), 1, 11))}
