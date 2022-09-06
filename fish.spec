@@ -40,6 +40,10 @@ Source0:        https://github.com/fish-shell/fish-shell/archive/%{githash}/%{na
 # Disable sphinx logic that's incompatible with the version in el8
 Patch1:         disable-broken-doc-code.patch
 %endif
+%if 0%{?facebook}
+# Log history to syslog
+Patch2:         log-history-to-syslog.patch
+%endif
 
 BuildRequires:  cmake >= 3.5
 BuildRequires:  ninja-build
@@ -154,6 +158,9 @@ fi
 %{_datadir}/pixmaps/fish.png
 
 %changelog
+* Tue Sep 06 2022 Davide Cavalca <dcavalca@centosproject.org> 3.5.1-2
+- Add Facebook internal patch to log history to syslog
+
 * Tue Sep 06 2022 Davide Cavalca <dcavalca@centosproject.org> 3.5.1-2
 - Make it build on el8
 
