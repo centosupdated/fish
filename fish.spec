@@ -5,7 +5,7 @@
 
 Name:           fish
 Version:        %{version_base}%{?gitnum:^%{gitnum}g%{githashshort}}
-Release:        2
+Release:        2%{?dist}
 Summary:        Friendly interactive shell
 # GPLv2
 #   - src/fish.cpp
@@ -158,6 +158,9 @@ fi
 %{_datadir}/pixmaps/fish.png
 
 %changelog
+* Tue Sep 06 2022 Davide Cavalca <dcavalca@centosproject.org> 3.5.1-2
+- Add missing disttag to Release
+
 * Tue Sep 06 2022 Davide Cavalca <dcavalca@centosproject.org> 3.5.1-2
 - Add Facebook internal patch to log history to syslog
 
