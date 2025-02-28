@@ -1,3 +1,10 @@
+* Fri Feb 28 2025 Michel Lind <salimma@centosproject.org> 3.7.1-2
+- [Facebook] Refresh syslog patch
+- Always include all patches in src.rpm
+
+* Fri Feb 28 2025 Michel Lind <salimma@centosproject.org> 3.7.1-1
+- Rebase to 3.7.1-1 from EPEL 10
+
 * Fri Feb 28 2025 Michel Lind <salimma@centosproject.org> 3.5.1-3
 - Revert EL8 workaround, no longer needed
 

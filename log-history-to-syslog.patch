@@ -1,8 +1,6 @@
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 2e90030..4394696 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -115,6 +115,7 @@ set(FISH_SRCS
+@@ -121,6 +121,7 @@ set(FISH_SRCS
      src/tokenizer.cpp src/topic_monitor.cpp src/trace.cpp src/utf8.cpp src/util.cpp
      src/wait_handle.cpp src/wcstringutil.cpp src/wgetopt.cpp src/wildcard.cpp 
      src/wutil.cpp src/fds.cpp
@@ -10,30 +8,24 @@ index 2e90030..4394696 100644
  )
  
  # Header files are just globbed.
-diff --git a/src/reader.cpp b/src/reader.cpp
-index 785f680..16f55e2 100644
 --- a/src/reader.cpp
 +++ b/src/reader.cpp
-@@ -74,6 +74,7 @@
+@@ -76,6 +76,7 @@
  #include "reader.h"
  #include "screen.h"
  #include "signal.h"
 +#include "syslog.h"
  #include "termsize.h"
  #include "tokenizer.h"
- #include "wildcard.h"
-@@ -3479,6 +3480,8 @@ void reader_data_t::handle_readline_command(readline_cmd_t c, readline_loop_stat
-                     break;
-                 }
- 
-+                fish_syslog_history(text);
-+
-                 // Historical behavior is to trim trailing spaces.
-                 // However, escaped spaces ('\ ') should not be trimmed (#7661)
-                 // This can be done by counting pre-trailing '\'
-diff --git a/src/syslog.cpp b/src/syslog.cpp
-new file mode 100644
-index 0000000..c22c47b
+ #include "wcstringutil.h"
+@@ -4355,6 +4356,7 @@ void reader_data_t::add_to_history() con
+         } else {
+             mode = history_persistence_mode_t::disk;
+         }
++        fish_syslog_history(text);
+         history_t::add_pending_with_file_detection(history, text, this->vars().snapshot(), mode);
+     }
+ }
 --- /dev/null
 +++ b/src/syslog.cpp
 @@ -0,0 +1,24 @@
@@ -61,9 +53,6 @@ index 0000000..c22c47b
 +        syslog(SYSLOG_FACILITY|SYSLOG_LEVEL, "HISTORY (TRUNCATED): PID=%d UID=%d %s", getpid(), getuid(), cmd);
 +    }
 +}
-diff --git a/src/syslog.h b/src/syslog.h
-new file mode 100644
-index 0000000..ce0ce25
 --- /dev/null
 +++ b/src/syslog.h
 @@ -0,0 +1,17 @@
